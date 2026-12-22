@@ -227,9 +227,11 @@ I am a fourth-year PhD student in the [Natural Language Processing Group](https:
 </div>
 
 
-## Recent News
+## News
 
-<div class="news-container">
+{% comment %} Add new items at the top of the list. The page shows the latest few; the button opens the rest in a list that scrolls. {% endcomment %}
+<div class="news-panel">
+<div class="news-list" id="news-list" role="region" aria-label="News">
   <div class="news-item">
     <span class="news-date">2026</span>
     <span class="news-badge iclr">ICLR 2027</span>
@@ -284,14 +286,28 @@ I am a fourth-year PhD student in the [Natural Language Processing Group](https:
     <span class="news-date">2024</span>
     <span class="news-badge achievement">Achievement</span>
     <p>Passed Ph.D Qualification Exam at 98th percentile</p>
-</div>
-
-<details>
-  <summary>Show more news...</summary>
-  <div class="older-news">
-    <p>• 2024 - Joined Bosch Center for Artificial Intelligence (BCAI) as Research Scientist Intern</p>
-    <p>• 2023 - Joined the NLP lab at Texas A&M University</p>
-    <p>• 2023 - Completed MS in Computer Science at UNC-Chapel Hill</p>
-    <p>• 2022 - Completed BS in Computer Science and BS in Statistics at UNC-Chapel Hill</p>
   </div>
-</details>
+  <div class="news-item">
+    <span class="news-date">2024</span>
+    <span class="news-badge achievement">Internship</span>
+    <p>Joined Bosch Center for Artificial Intelligence (BCAI) as Research Scientist Intern</p>
+  </div>
+  <div class="news-item">
+    <span class="news-date">2023</span>
+    <span class="news-badge education">Education</span>
+    <p>Joined the NLP lab at Texas A&M University</p>
+  </div>
+  <div class="news-item">
+    <span class="news-date">2023</span>
+    <span class="news-badge education">Education</span>
+    <p>Completed MS in Computer Science at UNC-Chapel Hill</p>
+  </div>
+  <div class="news-item">
+    <span class="news-date">2022</span>
+    <span class="news-badge education">Education</span>
+    <p>Completed BS in Computer Science and BS in Statistics at UNC-Chapel Hill</p>
+  </div>
+</div>
+<button class="news-toggle" type="button" aria-expanded="false" aria-controls="news-list" hidden>Show more news</button>
+</div>
+<script src="{{ site.baseurl }}/assets/js/news.js"></script>

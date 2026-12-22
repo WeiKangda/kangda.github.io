@@ -404,36 +404,74 @@
 
 
 // News Section
-.news-container {
-  margin: 2em 0;
+// One list, newest first. news.js collapses it to the latest few items. When
+// open it has a fixed height and scrolls, so the page never grows with the list.
+.news-panel {
+  margin: 1.5em 0 2em;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  
+  .news-list {
+    max-height: unquote("min(30em, 70vh)"); // quoted so Sass leaves min() to the browser
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #c5cdf5 transparent;
+    
+    &:focus-visible {
+      outline: 2px solid #667eea;
+      outline-offset: -2px;
+    }
+    
+    // Fades the bottom edge while there is more to scroll to
+    &:after {
+      content: "";
+      display: block;
+      position: sticky;
+      bottom: 0;
+      height: 2em;
+      margin-top: -0.8em; // sits on the last item's padding, not below it
+      background: linear-gradient(rgba(255, 255, 255, 0), #ffffff);
+      pointer-events: none;
+    }
+  }
   
   .news-item {
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    padding: 1.2em;
-    margin-bottom: 1em;
-    transition: all 0.3s ease;
+    display: grid;
+    grid-template-columns: 2.5em 7em 1fr;
+    column-gap: 1em;
+    align-items: baseline;
+    padding: 0.8em 1.2em;
+    border-top: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease;
+    
+    &:first-child {
+      border-top: 0;
+    }
     
     &:hover {
-      border-color: #667eea;
-      box-shadow: 0 3px 10px rgba(102, 126, 234, 0.1);
+      background: #f8f9ff;
     }
     
     .news-date {
       font-weight: 700;
-      color: #667eea;
-      margin-right: 1em;
       font-size: 0.9em;
+      color: #9aa1b9;
+    }
+    
+    // First item of each year (class added in news.js)
+    &.year-divider .news-date {
+      color: #667eea;
     }
     
     .news-badge {
-      display: inline-block;
+      justify-self: start;
       padding: 0.2em 0.6em;
       border-radius: 4px;
-      font-size: 0.85em;
+      font-size: 0.8em;
       font-weight: 600;
-      margin-right: 0.5em;
+      white-space: nowrap;
       
       &.acl {
         background: #e3f2fd;
@@ -459,11 +497,17 @@
         background: #fff3e0;
         color: #f57c00;
       }
+      
+      &.education {
+        background: #eceff1;
+        color: #546e7a;
+      }
     }
     
     p {
-      margin: 0.5em 0 0 0;
-      line-height: 1.6;
+      margin: 0;
+      font-size: 0.95em;
+      line-height: 1.5;
       
       a {
         color: #667eea;
@@ -476,16 +520,65 @@
       }
     }
   }
-}
-
-.older-news {
-  margin-top: 1em;
-  padding-top: 1em;
-  border-top: 1px solid #e0e0e0;
   
-  p {
-    margin: 0.5em 0;
-    color: #666;
+  .news-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    width: 100%;
+    padding: 0.8em 1.2em;
+    border: 0;
+    border-top: 1px solid #e0e0e0;
+    background: #f8f9fa;
+    color: #5568d3;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    
+    &[hidden] {
+      display: none;
+    }
+    
+    &:hover {
+      background: #e8eaf6;
+    }
+    
+    &:focus-visible {
+      outline: 2px solid #667eea;
+      outline-offset: -2px;
+    }
+    
+    // Arrow
+    &:after {
+      content: "";
+      width: 0.45em;
+      height: 0.45em;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: translateY(-0.15em) rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+    
+    &[aria-expanded="true"]:after {
+      transform: translateY(0.15em) rotate(-135deg);
+    }
+  }
+  
+  &.is-collapsed {
+    .news-list {
+      max-height: none;
+      overflow: visible;
+      
+      &:after {
+        display: none;
+      }
+    }
+    
+    .news-item:nth-child(n + 5) {
+      display: none;
+    }
   }
 }
 
@@ -496,24 +589,6 @@ h2 {
   padding-bottom: 0.3em;
   margin-top: 2em;
   margin-bottom: 1em;
-}
-
-// Details/Summary styling
-details {
-  margin-top: 1em;
-  
-  summary {
-    cursor: pointer;
-    color: #667eea;
-    font-weight: 500;
-    padding: 0.5em;
-    background: #f8f9fa;
-    border-radius: 4px;
-    
-    &:hover {
-      background: #e8eaf6;
-    }
-  }
 }
 
 // Publications Page Styles
@@ -1119,6 +1194,23 @@ details {
   
   .portfolio-container {
     grid-template-columns: 1fr;
+  }
+  
+  // News: year and badge on one line, text below, one item fewer when collapsed
+  .news-panel {
+    .news-item {
+      grid-template-columns: auto 1fr;
+      gap: 0.4em 0.8em;
+      padding: 0.8em 1em;
+      
+      p {
+        grid-column: 1 / -1;
+      }
+    }
+    
+    &.is-collapsed .news-item:nth-child(n + 4) {
+      display: none;
+    }
   }
   
   .teaching-container {
