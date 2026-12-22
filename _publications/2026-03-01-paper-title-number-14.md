@@ -4,9 +4,9 @@ collection: publications
 permalink: /publication/2026-03-01-paper-title-number-14
 excerpt:
 date: 2026-3-01
-venue: preprint
+venue: 'Findings of the Empirical Methods in Natural Language Processing 2026'
 author: Kangda Wei, Ziqian Bi, Ashish Molakalapalli, Haonan Duan, Xiaowei Zou, Vincent Du, Alex Carter, Ruihong Huang
-paperurl: https://www.researchgate.net/profile/Kangda-Wei/publication/403049327_Predicting_LLM_Training_and_Inference_Runtime_A_Survey_of_Methods_Datasets_and_Open_Challenges/links/69c1682360c0371a60edac23/Predicting-LLM-Training-and-Inference-Runtime-A-Survey-of-Methods-Datasets-and-Open-Challenges.pdf
+paperurl: https://aclanthology.org/2026.findings-emnlp.486/
 citation:
 code:
 data:

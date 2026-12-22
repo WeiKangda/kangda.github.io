@@ -85,20 +85,22 @@ Natural Language Processing, Large Language Model, LLM Reasoning, Post-Training,
 %----------------------------------------------------------------------------------------
 
 \begin{rSection}{Research Experience}
-{\bf OpenRSI-AI-Infra-Bench: Benchmarking Recursive Self-Improvement of Agents on AI Serving}
+{\bf FlyRSI: Scaling Autonomous Recursive Self-Improvement in the Wild}
 \begin{itemize}[noitemsep, topsep=0pt, leftmargin=*]
-\item Co-led (co-first author) a benchmark, built with the SGLang-Omni team, where coding agents iteratively optimize a production serving stack on one GPU; each speedup is verified under quality and latency constraints and becomes the next baseline.
-\item Built 8 reproducible serving optimization tasks for open-weight TTS/ASR models (e.g., Qwen3-TTS, Whisper large-v3, CosyVoice3) with pinned code, dependencies, and evaluation protocols.
-\item Benchmarked Claude Code and Codex in 24-hour runs on one H100, reaching up to $6.3\times$ verified throughput; agent-found optimizations led to 14 PRs merged into upstream SGLang-Omni.
+\item Co-led (co-first author) FlyRSI, a multi-agent system built with the SGLang-Omni team that turns production engineering goals into verified, maintainer-reviewed code contributions; humans only confirm the task and review the final pull request.
+\item Developed a Proposer, Builder, Runner, and Contributor agent pipeline around RSI-Harness, where a coding agent experiments for 24 hours in a persistent workspace and only candidates that pass hidden quality and latency checks in an isolated verifier and beat the best version so far become the next baseline.
+\item Applied FlyRSI to 9 SGLang-Omni serving tasks for TTS, ASR, and omni models (e.g., Fish S2-Pro, Whisper large-v3, MiniCPM-o 4.5); on one H100 per run, Claude Code and Codex improved all 9 tasks (geometric-mean gains of $1.86\times$ and $1.27\times$, up to $6.29\times$), and maintainers merged 11 resulting PRs.
+\item Analyzed execution traces, showing that gains come mostly from CUDA graphs, pipeline-stage overlap, and lower host overhead rather than faster kernels, and that measuring locally before submitting yields larger and more often accepted improvements.
 \item \emph{Status:} Paper under preparation for submission to ICML 2027; part of the OpenRSI-Index Project (co-author).
 \end{itemize}
+
 
 {\bf Self-Attribution-Guided Prompt Evolution for  Large Language Models}
 \begin{itemize}[noitemsep, topsep=0pt, leftmargin=*]
 \item Proved that prompt optimizers steering only by task reward are provably blind among tied candidates, and that a prefill-only teacher-forced log-likelihood, the self-attribution score, certifies a gradient-free lower bound on the information they discard.
 \item Developed SAGE, a drop-in extension to a state-of-the-art reflective prompt optimizer over a frozen model, wiring this signal into parent selection and child acceptance as an accuracy-gated constraint rather than a reward.
 \item Achieved the highest Accuracy@4 on four open-weights models spanning a $30\times$ size range and six tasks, beating the strongest accuracy-only optimizer by up to $+4.0$ points while cutting regressions $4\times$, with gains holding under difficulty shift, cross-model transfer, and black-box deployment.
-\item \emph{Status:} Paper submitted to ICLR 2027; conducted during Applied Scientist internship at Amazon.
+\item \emph{Status:} Paper accepted to ICLR 2027; conducted during Applied Scientist internship at Amazon.
 \end{itemize}
 
 
@@ -203,8 +205,8 @@ Natural Language Processing, Large Language Model, LLM Reasoning, Post-Training,
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Publications}
 \begin{itemize}[noitemsep, topsep=0pt, leftmargin=*]
-\item {\bf Kangda Wei}, Hao Chen, Pei Chen, Zhe Su, Tianyi Wu, Ankit Patel, Baixiang Huang, Changsheng Wang, Qizhang Feng, Boshi Huang, Jing Huang, Dongmei Jia, Gokce Keskin. SAGE: Self-Attribution-Guided Evolving. {\em Under review at ICLR 2027.}
-\item Baixiang Huang, Boshi Huang, Hao Chen, Ziji Zhang, Pei Chen, {\bf Kangda Wei}, Changsheng Wang, Jin Lai, Jing Huang. Procedural Editing: Closed-Loop Repair of SOP Violations in Tool-Use LLM Agents. {\em Under review at ICLR 2027.}
+\item {\bf Kangda Wei}, Hao Chen, Pei Chen, Zhe Su, Tianyi Wu, Ankit Patel, Baixiang Huang, Changsheng Wang, Qizhang Feng, Boshi Huang, Jing Huang, Dongmei Jia, Gokce Keskin. SAGE: Self-Attribution-Guided Evolving. {\em International Conference on Learning Representations (ICLR) 2027.}
+\item Baixiang Huang, Boshi Huang, Hao Chen, Ziji Zhang, Pei Chen, {\bf Kangda Wei}, Changsheng Wang, Jin Lai, Jing Huang. Procedural Editing: Closed-Loop Repair of SOP Violations in Tool-Use LLM Agents. {\em International Conference on Learning Representations (ICLR) 2027.}
 \item Leyuan Tang, {\bf Kangda Wei}, Tianyu Jiang, Ruihong Huang. Measuring LLM Sycophancy under Sustained Multi-Turn Pressure. {\em Under review at ACL Rolling Review (ARR) October 2026.}
 \item Ashish Molakalapalli, {\bf Kangda Wei}, Haonan Duan, Alex Carter, Ruihong Huang. How Long Will My Language Model Run? A Benchmark for Pre-Execution Runtime Prediction. {\em Under review at ACL Rolling Review (ARR) October 2026.}
 \item {\bf Kangda Wei}, Ziqian Bi, Ashish Molakalapalli, Haonan Duan, Xiaowei Zou, Vincent Du, Alex Carter, Ruihong Huang. Predicting LLM Training and Inference Runtime: A Survey of Methods, Datasets, and Open Challenges. {\em Findings of the Empirical Methods in Natural Language Processing 2026.}
@@ -214,8 +216,8 @@ Natural Language Processing, Large Language Model, LLM Reasoning, Post-Training,
 \item Abhilekh Borah, Hasnat Md Abdullah, {\bf Kangda Wei}, Ruihong Huang. CliME: Evaluating Multimodal Climate Discourse on Social Media and the Climate Alignment Quotient (CAQ). {\em NLP4PosImpact Workshop, Association for Computational Linguistics 2025. Best Paper Award.}
 \item {\bf Kangda Wei}, Xi Shi, Jonathan Tong, Sai Ramana Reddy, Anandhavelu Natarajan, Rajiv Jain, Aparna Garimella, Ruihong Huang. LegalCore: A Dataset for Event Coreference Resolution in Legal Documents. {\em Findings of Association for Computational Linguistics 2025.}
 \item {\bf Kangda Wei}, Zhengyu Zhou, Bingqing Wang, Jun Araki, Lukas Lange, Ruihong Huang, Zhe Feng. Multi-Agent Video Understanding for Advanced Indexing of Lecture Videos. {\em U.S Patent.}
-\item Hasnat Md Abdullah, Tian Liu, {\bf Kangda Wei}, Shu Kong, Ruihong Huang. UALBench: The First Comprephensive Unusual Activity Localization Benchmark. {\em Winter Conference on Applications of Computer Vision (WACV) 2025.}
-\item {\bf Kangda Wei}, Aayush Guatam, Ruihong Huang. Are LLMs Good Annotators for Discourse-level Event Relation Extraction? {\em Findings of the Empirical Methods in Natural Language Processing 2024.}
+\item Hasnat Md Abdullah, Tian Liu, {\bf Kangda Wei}, Shu Kong, Ruihong Huang. UAL-Bench: The First Comprehensive Unusual Activity Localization Benchmark. {\em Winter Conference on Applications of Computer Vision (WACV) 2025.}
+\item {\bf Kangda Wei}, Aayush Gautam, Ruihong Huang. Are LLMs Good Annotators for Discourse-level Event Relation Extraction? {\em Findings of the Empirical Methods in Natural Language Processing 2024.}
 \item Jiangshu Du, Yibo Wang, Wenting Zhao, ... {\bf Kangda Wei}, et al. LLMs Assist NLP Researchers: Critique Paper (Meta-)Reviewing. {\em Proceedings of the Empirical Methods in Natural Language Processing 2024.}
 \item {\bf Kangda Wei}, Dawn Lawrie, Benjamin Van Durme, Yunmo Chen, Orion Weller. When Do Decompositions Help for Machine Reading? {\em Proceedings of the Empirical Methods in Natural Language Processing 2023}
 \item {\bf Kangda Wei}, Sayan Ghosh, Rakesh Menon, and Shashank Srivastava. Leveraging Multiple Teachers for Test-Time Adaptation of Language-Guided Classifiers. {\em Findings of the Empirical Methods in Natural Language Processing 2023}
@@ -276,7 +278,7 @@ Natural Language Processing, Large Language Model, LLM Reasoning, Post-Training,
 \begin{rSection}{Skills}
 \begin{itemize}[noitemsep, topsep=0pt, leftmargin=*]
 \item {\bf Programming Languages / Frameworks:} Python, Java, JavaScript, C, HTML, CSS, MATLAB, R, PyTorch
-\item {\bf Software \& Tools:} PyCharm, VS Code, Spyder, Jupyter Notebook, Weights \& Biases,, Docker, Slurm, Git, Tableau, LaTeX, Anaconda, RStudio
+\item {\bf Software \& Tools:} PyCharm, VS Code, Spyder, Jupyter Notebook, Weights \& Biases, Docker, Slurm, Git, Tableau, LaTeX, Anaconda, RStudio
 \item {\bf LLM Training \& Post-training:} SFT, RLHF, DPO, GRPO, Reward Modeling, Prompt Engineering, Synthetic Data Generation
 \item {\bf Cloud \& Infrastructure:} AWS, Microsoft Azure, Amazon Mechanical Turk
 \item {\bf Language:} Chinese (native), English (proficient)

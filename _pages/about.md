@@ -232,6 +232,16 @@ I am a fourth-year PhD student in the [Natural Language Processing Group](https:
 <div class="news-container">
   <div class="news-item">
     <span class="news-date">2026</span>
+    <span class="news-badge iclr">ICLR 2027</span>
+    <p>Paper accepted to ICLR 2027: "SAGE: Self-Attribution-Guided Evolving"</p>
+  </div>
+  <div class="news-item">
+    <span class="news-date">2026</span>
+    <span class="news-badge iclr">ICLR 2027</span>
+    <p>Paper accepted to ICLR 2027: "Procedural Editing: Closed-Loop Repair of SOP Violations in Tool-Use LLM Agents"</p>
+  </div>
+  <div class="news-item">
+    <span class="news-date">2026</span>
     <span class="news-badge achievement">Internship</span>
     <p>Will be joining Amazon as an Applied Scientist Intern in Santa Clara, CA for Summer 2026!</p>
   </div>

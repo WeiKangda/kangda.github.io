@@ -449,6 +449,11 @@
         background: #e8f5e9;
         color: #388e3c;
       }
+
+      &.iclr {
+        background: #fce4ec;
+        color: #c2185b;
+      }
       
       &.achievement {
         background: #fff3e0;
@@ -737,6 +742,11 @@ details {
       &.wacv {
         background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
         color: #2e7d32;
+      }
+
+      &.iclr {
+        background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+        color: #ad1457;
       }
       
       &.preprint {

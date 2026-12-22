@@ -1,5 +1,5 @@
 ---
-title: "UALBench: The First Comprephensive Unusual Activity Localization Benchmark"
+title: "UAL-Bench: The First Comprehensive Unusual Activity Localization Benchmark"
 collection: publications
 permalink: /publication/2023-10-01-paper-title-number-7
 excerpt:
