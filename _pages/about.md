@@ -242,6 +242,11 @@ I am a fourth-year PhD student in the [Natural Language Processing Group](https:
   </div>
   <div class="news-item">
     <span class="news-date">2026</span>
+    <span class="news-badge acl">EMNLP 2026</span>
+    <p>Paper accepted to Findings of EMNLP 2026: "Predicting LLM Training and Inference Runtime: A Survey of Methods, Datasets, and Open Challenges" <a href="https://aclanthology.org/2026.findings-emnlp.486/">[PDF]</a></p>
+  </div>
+  <div class="news-item">
+    <span class="news-date">2026</span>
     <span class="news-badge achievement">Internship</span>
     <p>Will be joining Amazon as an Applied Scientist Intern in Santa Clara, CA for Summer 2026!</p>
   </div>
